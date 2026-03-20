@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Fashi - Radiant Pro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+            background: linear-gradient(135deg, #051923 0%, #003554 40%, #006494 100%);
+        }
+
+        /* Stars Moving Right */
+        .sky {
+            position: fixed; width: 200%; height: 100%; top: 0; left: -100%;
+            z-index: 1; animation: moveRight 35s linear infinite;
+        }
+
+        @keyframes moveRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            box-shadow: 0 0 10px 1px white;
+            animation: twinkle var(--t) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .wrapper {
+            position: relative; width: 100%; height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10;
+        }
+
+        .center-content {
+            text-align: center;
+            width: 90%; /* Mobile protection */
+            transform: translateY(-20px);
+        }
+
+        /* Responsive Moon */
+        .moon {
+            width: clamp(70px, 15vw, 110px); 
+            height: clamp(70px, 15vw, 110px); 
+            background: transparent;
+            border-radius: 50%; box-shadow: -15px 15px 0 0 white;
+            transform: rotate(-30deg); margin: 0 auto 20px auto;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+            animation: moonFloat 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes moonFloat {
+            from { transform: rotate(-30deg) translateY(0); }
+            to { transform: rotate(-28deg) translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(32px, 8vw, 60px); 
+            margin: 0;
+            background: linear-gradient(to bottom, #ffffff 0%, #fcd34d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+        }
+
+        .dua-text {
+            font-family: 'Montserrat', sans-serif;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(12px, 3.5vw, 16px);
+            margin-top: 15px; letter-spacing: 1px;
+            font-weight: 400; text-transform: uppercase;
+            max-width: 95%; margin-left: auto; margin-right: auto;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: duaReveal 2.5s ease-out 1s forwards;
+        }
+
+        @keyframes duaReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Clouds */
+        .cloud {
+            position: absolute; background: white; 
+            width: clamp(100px, 30vw, 200px);
+            height: clamp(30px, 10vw, 60px); 
+            border-radius: 100px; opacity: 0.4; filter: blur(2px);
+            z-index: 5;
+        }
+
+        .cloud::before, .cloud::after {
+            content: ''; position: absolute; background: white; border-radius: 50%;
+        }
+        /* Cloud circles responsive sizes */
+        .cloud::before { width: 40%; height: 130%; top: -60%; left: 15%; }
+        .cloud::after { width: 50%; height: 160%; top: -90%; right: 15%; }
+
+        .cloud-top { top: 10%; left: 10%; transform: scale(0.7); }
+        .cloud-bottom { bottom: 10%; right: 5%; transform: scale(0.8); }
+
+        /* Mobile specific hide cloud if it overlaps */
+        @media (max-width: 500px) {
+            .cloud-top { top: 5%; left: 5%; }
+            .cloud-bottom { bottom: 5%; right: 2%; }
+            .dua-text { letter-spacing: 0.5px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sky" id="star-field"></div>
+
+    <div class="wrapper">
+        <div class="cloud cloud-top"></div>
+
+        <div class="center-content">
+            <div class="moon"></div>
+            <h1>Eid Mubarak Fashi</h1>
+            <p class="dua-text">May your heart be filled with peace <br> and your home with happiness.</p>
+        </div>
+
+        <div class="cloud cloud-bottom"></div>
+    </div>
+
+    <script>
+        const sky = document.getElementById('star-field');
+        // Mobile optimization for star count
+        const starCount = window.innerWidth < 600 ? 300 : 700; 
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const x = Math.random() * 200;
+            const y = Math.random() * 100;
+            const size = Math.random() * 2 + 1; 
+            const speed = 1.2 + Math.random() * 2;
+
+            star.style.left = x + '%';
+            star.style.top = y + '%';
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.setProperty('--t', speed + 's');
+            sky.appendChild(star);
+        }
+    </script>
+</body>
+</html>
